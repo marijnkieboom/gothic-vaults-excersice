@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111619">
+  <title>Geometry of a Gothic Vault</title>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="kicker"><span class="diamond">◆</span> ARCHITECTURAL GEOMETRY <span class="slash">/</span> FIELD STUDY 01</div>
+      <h1>Geometry of a Gothic Vault</h1>
+      <p>Three pointed profiles, one bay. Explore how the ribs, webs and clerestory meet in space.</p>
+    </header>
+    <div class="workspace">
+      <section class="scene card" aria-label="Interactive 3D vault">
+        <div id="viewport"></div>
+        <div class="scene-top"><span class="eyebrow"><i></i> <span id="bay-badge">SINGLE NAVE BAY</span></span><div class="views" aria-label="Camera view"><button data-view="inside" aria-pressed="true">Interior</button><button data-view="end" aria-pressed="false">End-on</button><button data-view="side" aria-pressed="false">Clerestory</button><button data-view="above" aria-pressed="false">Above</button><button data-view="below" aria-pressed="false">Below</button></div></div>
+        <div class="scene-bottom"><span>Drag to orbit <b>·</b> Scroll / pinch to zoom</span><div class="layers"><label><input id="webs" type="checkbox" checked> Webs</label><label><input id="masonry" type="checkbox" checked> Masonry</label></div></div>
+      </section>
+      <aside class="card panel" aria-label="Profile comparison and controls">
+        <section class="comparison">
+          <div class="eyebrow">01 / ELEVATION STUDY</div>
+          <h2>Compare profiles</h2>
+          <div class="modes" aria-label="Comparison scale"><button data-mode="true" aria-pressed="true">True scale</button><button data-mode="normalized" aria-pressed="false">Normalized</button></div>
+          <svg id="plot" viewBox="0 0 320 190" role="img" aria-label="Overlay of arch elevations"></svg>
+          <p id="plot-note" class="note"></p>
+          <table aria-label="Profile dimensions in model metres"><thead><tr><th scope="col">Profile</th><th scope="col">Span</th><th scope="col">Spring</th><th scope="col">Apex</th></tr></thead><tbody id="legend"></tbody></table>
+        </section>
+        <section class="controls">
+          <div class="controls-head"><div class="eyebrow">02 / GEOMETRY LAB</div><button id="reset">Reset</button></div>
+          <h2>Change the bay</h2>
+          <div class="bay-control"><label for="bay-count">Number of bays</label><input id="bay-count" type="number" min="1" max="8" step="1" value="1"></div>
+          <div id="sliders"></div>
+          <div class="convergence">
+            <label for="convergence-arch">Arch to tune</label>
+            <select id="convergence-arch"></select>
+            <div class="slider"><label for="convergence">Start narrowing at</label><output id="convergence-value" for="convergence"></output><input type="range" id="convergence" min="0" max="65" step="1" aria-describedby="convergence-note"></div>
+            <p class="note" id="convergence-note">Percent of the rise above springing. The arch stays vertical up to that height; its crown stays put.</p>
+          </div>
+        </section>
+      </aside>
+    </div>
+    <section class="reading card">
+      <div><div class="eyebrow">WHAT TO LOOK FOR</div><h2>What can move independently?</h2></div>
+      <div><h3>01 · Ribs meet at a boss</h3><p>Both diagonals have to meet at the same central boss. The transverse arches cross the nave at the ends of the bay, so their crowns can sit at a different height.</p></div>
+      <div><h3>02 · Webs join the edges</h3><p>Toggle <strong>Webs</strong> to see what fills the space between the ribs. Each web follows its bounding ribs even when their crowns differ. In <strong>Above</strong>, change <strong>Ridge bow</strong> to see how all four ridges curve between the perimeter crowns and the central boss.</p></div>
+      <div><h3>03 · One outline at the wall</h3><p>The clerestory fills the bay up to the formeret, the rib at the side wall. Change their shared rise and the window head and web edge move together.</p></div>
+    </section>
+    <footer>Inspired by the question at Cologne Cathedral. Dimensions and web surfaces are illustrative, not a measured reconstruction or a structural analysis.</footer>
+  </main>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
